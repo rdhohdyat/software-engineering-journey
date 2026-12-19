@@ -1,0 +1,12 @@
+# Cuplikan latihan untuk repositori hipotetis dengan tes bawaan Node.
+name: Periksa
+on: [push] # TODO sesuaikan pemicu
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # TODO jalankan tes

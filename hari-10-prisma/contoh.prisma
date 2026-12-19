@@ -1,0 +1,10 @@
+// Cuplikan model untuk dibaca, tanpa konfigurasi koneksi.
+model Kota {
+  id    Int    @id
+  jalan Jalan[]
+}
+model Jalan {
+  id     Int  @id
+  kotaId Int
+  kota   Kota @relation(fields: [kotaId], references: [id])
+}

@@ -1,0 +1,10 @@
+model Penerbit {
+  id   Int    @id
+  nama String
+  // TODO Tambahkan daftar buku.
+}
+model Buku {
+  id    Int    @id
+  isbn  String
+  // TODO Tambahkan batasan ISBN, kolom ID, dan relasi penerbit.
+}
