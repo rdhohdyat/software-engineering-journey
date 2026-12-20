@@ -4,8 +4,8 @@
 
 ## Sebelum mencoba
 
-- Prediksi saya dan alasannya —
-- Bagian yang masih membingungkan —
+- Prediksi saya dan alasannya 
+- Bagian yang masih membingungkan, saya bin
 
 ## Setelah mencoba
 
@@ -18,7 +18,7 @@
 
 Mengapa A dan B bisa menyimpan nilai berbeda meskipun dibuat oleh fungsi yang sama?
 
-Jawaban saya ...
+Jawaban saya : karena masing masing variabel tersebut menciptkaan lexical environtment masing masing saat dipanggil buatPenghitung sehingga aksesnya berbeda
 
 ## Ulangi
 
