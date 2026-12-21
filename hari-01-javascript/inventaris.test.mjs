@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { describe, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { buatInventaris } from "./inventaris.mjs";
 
@@ -11,27 +11,39 @@ function buatDataProduk() {
   };
 }
 
-test("Berhasil menambahkan produk", () => {
-  const jakarta = buatInventaris("Jakarta");
+describe("Manajemen Inventaris", () => {
+  let jakarta;
+  let product;
 
-  const produk = {id: 1,
-    nama: "Laptop",
-    harga: 10000000,
-    stok: 2,
-  };
+  beforeEach(() => {
+    jakarta = buatInventaris("Jakarta");
+    product = buatDataProduk();
+  });
 
-  jakarta.tambahProduk(produk);
-  assert.deepEqual(jakarta.cariProduk(1), produk);
+  test("TC-01 - Berhasil menambahkan produk", () => {
+    jakarta.tambahProduk(product);
+    assert.deepEqual(jakarta.cariProduk(1), product);
+  });
+
+  test("TC-02 - Menolak ID produk duplikat", () => {
+    jakarta.tambahProduk(product);
+    assert.throws(() => jakarta.tambahProduk(product), {
+      message: "ID produk sudah terdaftar",
+    });
+    assert.deepEqual(jakarta.daftarProduk(), [product]);
+  });
+
+  test("TC-03 - Mengurangi stok hingga nol", () => {
+    jakarta.tambahProduk(product);
+    assert.throws(() => jakarta.kurangiStok(1, 3), {
+      message: "Stok tidak mencukupi",
+    });
+    assert.equal(jakarta.cariProduk(1).stok, product.stok);
+  });
+
+  test("TC-04 - Melindungi data internal", () => {
+    
+  });
+
+  // test("TC-05 - Menjaga independensi antar cabang", () => {});
 });
-
-// test("Berhasil menambahkan produk", () => {
-//   // Arrange — menyiapkan data
-//   const jakarta = buatInventaris("Jakarta");
-
-//   // Act — menjalankan operasi
-//   jakarta.tambahProduk(produk);
-
-//   // Assert — memeriksa hasil
-//   assert.equal(jakarta.daftarProduk().length, 1);
-//   assert.deepEqual(jakarta.cariProduk(1), produk);
-// });
