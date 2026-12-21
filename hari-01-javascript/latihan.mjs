@@ -1,12 +1,17 @@
-export function buatPenghitung(awal = 0) {
-  let nilai = awal;
-  return {
-    baca: () => nilai,
-    tambah() {
-      nilai += 1;
-    },
-    reset() {
-      nilai = awal;
-    },
-  };
+function pertama() {
+    console.log("A");
+    kedua();
+    console.log("B");
 }
+
+function kedua() {
+    console.log("C");
+    ketiga();
+    console.log("D");
+}
+
+function ketiga() {
+    console.log("E");
+}
+
+pertama();
