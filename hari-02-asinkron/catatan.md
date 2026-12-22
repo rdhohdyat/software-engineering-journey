@@ -18,7 +18,7 @@
 
 Jika satu Promise gagal, apakah operasi lain otomatis berhenti?
 
-Jawaban saya ...
+Jawaban saya : tidak, karena promise all dikerjakan secara countcurrent sehingga tidak otomatis menghentikan promise yg lain
 
 ## Ulangi
 
